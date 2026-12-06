@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#0e0e0e"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text font-family="sans-serif" x="100" y="125" fill="#b88b43" font-size="42" font-weight="bold">MLIVO PLAN PLUS</text>
+<text font-family="sans-serif" x="1530" y="125" fill="#f7f4ef" font-size="38" font-weight="bold">MLIVO <tspan fill="#d9480f">AI</tspan></text>
+<g transform="translate(1440 55) scale(.65)" fill="none" stroke="#f7f4ef"><path d="M8 34V8H34M86 8H112V34M112 86V112H86M34 112H8V86" stroke-width="8"/><path d="M32 88V50Q32 40 42 40Q52 40 52 50V88M52 50Q52 40 62 40Q72 40 72 50V88" stroke-width="9"/><rect fill="#d9480f" stroke="none" x="80" y="76" width="12" height="12"/></g>
+<text font-family="sans-serif" x="100" y="315" fill="#f7f4ef" font-size="80" font-weight="bold">Your whole office.</text>
+<text font-family="sans-serif" x="100" y="415" fill="#b88b43" font-size="80" font-weight="bold">At a glance.</text>
+<rect x="100" y="550" width="545" height="250" rx="20" fill="#193630" stroke="#34534b" stroke-width="2"/>
+<text font-family="sans-serif" x="130" y="625" fill="#e0b56d" font-size="35" font-weight="bold">Projects</text>
+<text font-family="sans-serif" x="130" y="690" fill="#f7f4ef" font-size="25">Projects, tasks and files</text>
+<rect x="685" y="550" width="545" height="250" rx="20" fill="#193630" stroke="#34534b" stroke-width="2"/>
+<text font-family="sans-serif" x="715" y="625" fill="#e0b56d" font-size="35" font-weight="bold">Time &amp; team</text>
+<text font-family="sans-serif" x="715" y="690" fill="#f7f4ef" font-size="25">Hours and weekly capacity</text>
+<rect x="1270" y="550" width="545" height="250" rx="20" fill="#193630" stroke="#34534b" stroke-width="2"/>
+<text font-family="sans-serif" x="1300" y="625" fill="#e0b56d" font-size="35" font-weight="bold">Meetings</text>
+<text font-family="sans-serif" x="1300" y="690" fill="#f7f4ef" font-size="25">Records and local transcription</text>
+<text font-family="sans-serif" x="100" y="960" fill="#c9c4bb" font-size="26">Illustrative feature overview · Mlivo AI · Enns, Austria</text>
+</g></svg>
