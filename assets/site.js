@@ -9,9 +9,13 @@
     var archi = lang === 'en' ? '/en/architects/' : '/architekten/';
     var map = { '#cad': archi + '#mcp', '#vierd': archi + '#vierd' };
     var local = { '#start':'#ablauf', '#process':'#ablauf', '#einstieg':'#ablauf',
-                  '#begleitung':'#preise', '#training':'#preise',
+                  '#begleitung':'#preise', 
                   '#packages':'#agenten', '#portal':'#agenten', '#onpremise':'#agenten', '#betrieb':'#agenten', '#agents':'#agenten',
                   '#examples':'#beispiele', '#cases':'#beispiele' };
+    var prefix=lang==='en'?'/en/':'/';
+    var routes={'#training':lang==='en'?'/en/ai-training/':'/ki-schulungen/', '#video':lang==='en'?'/en/ai-training/#video':'/ki-schulungen/#video','#ablauf':lang==='en'?'/en/ai-agents/#ablauf':'/ki-agenten/#ablauf','#architekten':archi};
+    ['#software-preise','#buero','#mlivo-plan','#mlivo-protokoll'].forEach(function(key){routes[key]=prefix+'software/'+key});
+    if(routes[local[h]||h]){location.replace(routes[local[h]||h]);return}
     if (map[h]) { location.replace(map[h]); return; }
     if (local[h]) { history.replaceState(null, '', local[h]); var t = document.querySelector(local[h]); if (t) setTimeout(function(){ t.scrollIntoView(); }, 0); }
   }
@@ -25,12 +29,6 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  var burger = document.getElementById('burger'), navLinks = document.getElementById('navLinks');
-  if (burger) {
-    burger.addEventListener('click', function(){ var o = navLinks.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-    navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ navLinks.classList.remove('open'); burger.setAttribute('aria-expanded', false); }); });
-  }
-
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -40,34 +38,6 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
-  // Kontaktformular (Web3Forms, Fallback: E-Mail-Programm)
-  var form = document.getElementById('leadForm'); if (!form) return;
-  var status = document.getElementById('lfStatus');
-  var g = function(n){ return form.elements[n]; };
-  var en = lang === 'en';
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if (g('botcheck') && g('botcheck').checked) return;
-    var key = g('access_key').value;
-    if (!key || key.indexOf('DEIN_') === 0) {
-      var body = encodeURIComponent('Name: ' + g('name').value + '\nFirma: ' + g('firma').value + '\nE-Mail: ' + g('email').value + '\n\n' + g('nachricht').value);
-      location.href = 'mailto:kontakt@mlivo-ai.at?subject=' + encodeURIComponent('Anfrage über mlivo-ai.at') + '&body=' + body;
-      status.className = 'lf-status'; status.textContent = en ? 'Opening your email app…' : 'E-Mail-App wird geöffnet…';
-      return;
-    }
-    status.className = 'lf-status'; status.textContent = en ? 'Sending…' : 'Wird gesendet…';
-    fetch('https://api.web3forms.com/submit', {method:'POST', body:new FormData(form)})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (!j.success) throw new Error();
-        form.reset(); status.className = 'lf-status';
-        status.textContent = en ? "Thanks! I usually reply within 1–2 business days." : 'Danke! Ich melde mich in der Regel innerhalb von 1–2 Werktagen.';
-      })
-      .catch(function(){
-        status.className = 'lf-status err';
-        status.textContent = en ? 'Something went wrong — please email me directly.' : 'Etwas ist schiefgelaufen — bitte direkt per E-Mail.';
-      });
-  });
 })();
 
 /* YouTube erst nach Klick laden (youtube-nocookie, DSGVO) */

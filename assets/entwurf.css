@@ -1,0 +1,50 @@
+:root{--maxw:1240px}
+html{scroll-padding-top:72px}
+.front,.intro{color:white;background:radial-gradient(ellipse at 83% 52%,#48321c88,transparent 44%),linear-gradient(115deg,#101010,#141311);padding:150px 0 94px}
+.split{display:grid;grid-template-columns:1.28fr 1fr;gap:5%;align-items:center}
+.kicker,.demo small{display:flex;align-items:center;font-size:.73rem;text-transform:uppercase;letter-spacing:.13em;font-weight:650;color:#92612b;gap:12px}
+.kicker:before{content:'';width:30px;height:2px;background:currentColor}
+.front .kicker,.intro .kicker{color:#e1b77a}
+.front h1,.intro h1{margin:24px 0;font-size:clamp(3rem,4.9vw,4.28rem);line-height:1.06;letter-spacing:-.05em;text-wrap:balance;color:white}
+.front em{color:#e4b575;font-style:normal}
+.front .split>div:first-child>p,.intro p{font-size:1.16rem;color:#d0cbc3;max-width:49ch;margin-bottom:32px}
+.actions,.extra{display:flex;align-items:center;gap:26px;flex-wrap:wrap;font-weight:600}
+.signature{font-size:.84rem;margin-top:22px;color:#b9b4ac}
+.btn-primary,.nav-cta{color:#211708;background:linear-gradient(115deg,#f1ca8c,#d5a25e)}
+.actions a:hover,.extra a:hover{text-decoration:underline}
+.demo{background:radial-gradient(#e0b37025 1px,transparent 1px) 0 0/17px 17px,#231f1999;box-shadow:inset 0 0 75px #100f0d99;border:1px solid #ffffff20;border-radius:26px;padding:32px;position:relative}
+.switch{display:flex;gap:4px;padding:4px;background:#100f0ee6;border:1px solid #ffffff24;border-radius:40px;margin:0 auto 28px;width:fit-content}
+.switch button{border:0;background:transparent;color:#cec8bd;padding:9px 18px;font:550 .88rem Inter;border-radius:36px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#f5e7cc;color:#241a0d}
+.incoming,.reply{border-radius:16px;padding:22px 24px;box-shadow:0 12px 32px #0003;width:91%}
+.incoming{background:#302d28;border:1px solid #ffffff24;position:relative}
+.incoming small{color:#e9c997}.incoming p{font-weight:500;line-height:1.45;margin-top:8px;font-size:1.06rem}
+.incoming:after{content:"↓";position:absolute;left:18%;bottom:-34px;font-size:22px;color:#edbf7a}
+.reply{margin:32px 0 0 auto;background:#fffbf3;color:#201c18}
+.reply h3{margin:9px 0;font-size:1.38rem}
+.reply p{font-size:.94rem;color:#514b43}
+.approval{border-top:1px solid #ded7cf;margin-top:16px;padding-top:14px;font-size:.82rem;font-weight:600}
+.approval span{color:#256142;margin-right:4px}
+.compact{padding:68px 0}
+.compact .h-sec{margin:14px 0 32px}
+.compare,.softlink{display:block;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.compare summary,.softlink,.extra{font-weight:600;cursor:pointer}
+.ask{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c49a62}
+.extra{padding-block:26px;justify-content:space-between}
+#request label{display:grid;gap:4px;font-size:.9rem}
+#request select{width:100%;padding:13px;font:inherit;border:1px solid #ffffff40;border-radius:12px;background:#302a22;color:white}
+#request small{color:#ddd}#request small a{text-decoration:underline}
+#request input,#request select,#request textarea{font-size:16px;min-width:0}
+#request,#request label,#request .lf-row{min-width:0}
+#request output{overflow-wrap:anywhere;white-space:pre-line}
+header.nav .nav-links.open summary{color:var(--ink)}
+@media(max-width:1199px){.software-nav-menu{position:static}.demo{padding:22px}.split{gap:3%}}
+@media(max-width:930px){.split{display:block;max-width:690px}.demo{margin-top:40px}.front,.intro{padding:115px 0 54px}.front h1{font-size:clamp(2rem,9.3vw,3.8rem)}}
+@media(max-width:560px){.front,.intro{padding:105px 0 42px}.front h1{margin:19px 0;font-size:9.45vw}.front .split>div:first-child>p{font-size:1rem;margin-bottom:24px}.actions{gap:16px;font-size:.84rem}.actions .btn{font-size:.84rem;padding:13px 15px}.kicker{font-size:.64rem;letter-spacing:.09em}.kicker:before{width:16px}.signature{font-size:.75rem;margin-top:14px}.demo{padding:16px 12px;margin-top:32px}.switch{margin-bottom:18px}.switch button{padding:8px 10px;font-size:.78rem}.incoming,.reply{padding:16px;width:96%}.reply h3{font-size:1.18rem}.incoming p{font-size:.96rem}.contact-card{padding:34px 16px}.compact{padding:42px 0}.intro h1{font-size:2.3rem}.wrap{padding-inline:18px}.extra{gap:12px}.lead-form{grid-template-columns:minmax(0,1fr)}}
+
+/* Die 4D-Vorschau enthält Text bis an beide Bildränder. */
+#beispiele .arch-band .img img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
