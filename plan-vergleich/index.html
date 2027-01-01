@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de-AT"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' blob: data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="symbol-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plan-Vergleich"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><meta name="format-detection" content="telephone=no"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan-Vergleich</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+PHRpdGxlPk1saXZvIEFJPC90aXRsZT48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjMEUwRTBFIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIsMTIpIHNjYWxlKDAuOCkiPjxwYXRoIGQ9Ik04IDM0IFY4IEgzNCBNODYgOCBIMTEyIFYzNCBNMTEyIDg2IFYxMTIgSDg2IE0zNCAxMTIgSDggVjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNEYyRUUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz48cGF0aCBkPSJNMzIgODggVjUwIFEzMiA0MCA0MiA0MCBRNTIgNDAgNTIgNTAgVjg4IE01MiA1MCBRNTIgNDAgNjIgNDAgUTcyIDQwIDcyIDUwIFY4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjRGMkVFIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSI4MCIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgZmlsbD0iI0Q5NDgwRiIvPjwvZz48L3N2Zz4=">
+<style>
+:root{color-scheme:light;--t:#0e0e0e;--g:#4a4744;--o:#d9480f;--l:#cfccc9;--h:#f3f2f1;--rot:#c81e3a;--blau:#0b63ce}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--t);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--l);background:#fff;border-radius:4px;padding:0 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--t)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid var(--l)}
+header img{height:38px;width:auto;margin-left:auto;order:2}h1{font-size:26px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--g);font-size:15px}
+#mehr a{color:inherit}</style></head><body>
+<header><img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODEuOSAxMjAiIHdpZHRoPSI0ODEuOSIgaGVpZ2h0PSIxMjAiPjx0aXRsZT5NbGl2byBBSTwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwwKSI+PHBhdGggZD0iTTggMzQgVjggSDM0IE04NiA4IEgxMTIgVjM0IE0xMTIgODYgVjExMiBIODYgTTM0IDExMiBIOCBWODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBFMEUwRSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+PHBhdGggZD0iTTMyIDg4IFY1MCBRMzIgNDAgNDIgNDAgUTUyIDQwIDUyIDUwIFY4OCBNNTIgNTAgUTUyIDQwIDYyIDQwIFE3MiA0MCA3MiA1MCBWODgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBFMEUwRSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSI4MCIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgZmlsbD0iI0Q5NDgwRiIvPjwvZz48cGF0aCBkPSJNMTU1Ljc2IDgzLjM2VjM2LjY0SDE2OC4xN0wxNzkuODggNjQuNTRIMTgxLjA0TDE5Mi42OCAzNi42NEgyMDUuMjlWODMuMzZIMTk2LjI3VjQzLjQ4TDE5Ny40MiA0My42MUwxODQuODEgNzMuODJIMTc1LjUzTDE2Mi44NiA0My42MUwxNjQuMDggNDMuNDhWODMuMzZaTTIyMC42NSA4My4zNlYzNi42NEgyMjkuNzRWODMuMzZaTTIyOC40NiA4My4zNlY3NS4zNkgyNDguNjJWODMuMzZaTTI2MC4wMSA4My4zNlYzNi42NEgyNjkuMTBWODMuMzZaTTI5NS4wOCA4My4zNiAyODAuMTcgMzYuNjRIMjg5LjU4TDMwMS45MyA3Ny4wOEwyOTkuMjQgNzUuODBIMzA2LjE1TDMwMy40MCA3Ny4wOEwzMTQuOCAzNi42NEgzMjMuODhMMzEwLjA2IDgzLjM2Wk0zNTcuMDMgODQuNTdRMzUwLjcwIDg0LjU3IDM0Ni4wNiA4Mi4zM1EzNDEuNDIgODAuMDkgMzM4LjM4IDc2LjQ4UTMzNS4zNCA3Mi44NiAzMzMuODQgNjguNjdRMzMyLjMzIDY0LjQ4IDMzMi4zMyA2MC41N1Y1OS4xNlEzMzIuMzMgNTQuODcgMzMzLjg3IDUwLjYyUTMzNS40MCA0Ni4zNiAzMzguNTEgNDIuOTFRMzQxLjYxIDM5LjQ1IDM0Ni4yMiAzNy4zN1EzNTAuODMgMzUuMjkgMzU3LjAzIDM1LjI5UTM2My4xOCAzNS4yOSAzNjcuNzkgMzcuMzdRMzcyLjQgMzkuNDUgMzc1LjUwIDQyLjkxUTM3OC42MCA0Ni4zNiAzODAuMTQgNTAuNjJRMzgxLjY3IDU0Ljg3IDM4MS42NyA1OS4xNlY2MC41N1EzODEuNjcgNjQuNDggMzgwLjE3IDY4LjY3UTM3OC42NyA3Mi44NiAzNzUuNjMgNzYuNDhRMzcyLjU5IDgwLjA5IDM2Ny45NSA4Mi4zM1EzNjMuMzEgODQuNTcgMzU3LjAzIDg0LjU3Wk0zNTcuMDMgNzYuMTJRMzYwLjYyIDc2LjEyIDM2My40NyA3NC44NFEzNjYuMzIgNzMuNTYgMzY4LjMzIDcxLjI5UTM3MC4zNSA2OS4wMiAzNzEuNDAgNjYuMTFRMzcyLjQ2IDYzLjIgMzcyLjQ2IDU5LjkzUTM3Mi40NiA1Ni40MSAzNzEuNDAgNTMuNDdRMzcwLjM1IDUwLjUyIDM2OC4zMyA0OC4zNVEzNjYuMzIgNDYuMTcgMzYzLjQzIDQ0Ljk2UTM2MC41NSA0My43NCAzNTcuMDMgNDMuNzRRMzUzLjQ1IDQzLjc0IDM1MC41NyA0NC45NlEzNDcuNjkgNDYuMTcgMzQ1LjY3IDQ4LjM1UTM0My42NiA1MC41MiAzNDIuNjAgNTMuNDdRMzQxLjU1IDU2LjQxIDM0MS41NSA1OS45M1EzNDEuNTUgNjMuMiAzNDIuNjAgNjYuMTFRMzQzLjY2IDY5LjAyIDM0NS42NyA3MS4yOVEzNDcuNjkgNzMuNTYgMzUwLjU3IDc0Ljg0UTM1My40NSA3Ni4xMiAzNTcuMDMgNzYuMTJaIiBmaWxsPSIjMEUwRTBFIi8+PHBhdGggZD0iTTQwOC44NyA4My4zNiA0MjQuODEgMzYuNjRINDM5LjY2TDQ1Ni4wNCA4My4zNkg0NDYuNzBMNDMyLjgxIDQyLjg0TDQzNi4wNyA0NC4yNUg0MjguMDdMNDMxLjQwIDQyLjg0TDQxNy45NiA4My4zNlpNNDIwLjAxIDcwLjk0IDQyMi44OSA2My4yNkg0NDEuODRMNDQ0LjY1IDcwLjk0Wk00NjYuOTIgODMuMzZWMzYuNjRINDc2LjAxVjgzLjM2WiIgZmlsbD0iI0Q5NDgwRiIvPjwvc3ZnPg==" alt="Mlivo AI"><div><h1>Plan-Vergleich</h1><p>Was hat sich zwischen zwei Planständen geändert?</p></div></header>
+<style>
+#wahl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:12px;padding:14px 20px;align-items:stretch;background:var(--h)}
+.feld{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--l);border-left:6px solid var(--rot);border-radius:4px;padding:8px 12px}
+#feld-b{border-left-color:var(--blau)}.feld.drauf{background:#fdeee7}.feld label{flex:1;cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.feld label b{font-size:14px}.feld label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--g);font-size:15px}
+.feld input{position:absolute;opacity:0;width:1px;height:1px}.feld:focus-within{outline:3px solid var(--o)}
+#tausch,#beispiel{align-self:center}
+.kamera{display:none;align-items:center;gap:7px;flex:none;font-weight:600}.feld>button,.feld>select{flex:none}@media(pointer:coarse){.kamera{display:inline-flex}}
+html.fest{overflow:hidden}dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:var(--t)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0e0e0e}
+dialog .oben{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--l)}dialog .oben h2{font-size:19px;margin:0;flex:1}dialog p{margin:0;padding:10px 16px;font-size:15px}
+#ecken-bild{flex:1;width:100%;min-height:0;touch-action:none;background:#0e0e0e;cursor:grab}
+dialog .unten{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;align-items:center}dialog .unten label{font-size:15px;display:flex;align-items:center;gap:8px}
+.haupt{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}.haupt:hover:not(:disabled){background:#b83b0a}#ecken-ok{margin-left:auto;min-height:48px}
+#blatt-seiten{flex:1;overflow:auto;background:#dcdad8;padding:12px;display:grid;gap:12px;justify-items:center;align-content:start;-webkit-overflow-scrolling:touch}#blatt-seiten img{width:100%;max-width:800px;height:auto;background:#fff;-webkit-touch-callout:default}
+@media(max-width:480px){#ecken-ok{width:100%;margin:0}dialog .unten label{flex:1}dialog .unten select{flex:1}}
+#letzte{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;background:#fff6e0;font-size:15px}#letzte span{flex:1 1 220px;overflow-wrap:anywhere}
+#meldung{margin:0;padding:8px 20px;min-height:38px;font-size:15px;color:var(--g);border-bottom:1px solid var(--l)}
+#meldung.fehler{background:#fdecef;color:#8d1026}#meldung.hinweis{background:#fff6e0;color:#5a4100}
+</style>
+<section id="wahl" aria-label="Pläne wählen">
+<div class="feld" id="feld-a"><input type="file" id="datei-a" accept="application/pdf,.pdf,image/*"><input type="file" id="kamera-a" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true"><label for="datei-a"><b>Alter Plan</b><span id="name-a">PDF, Scan oder Foto wählen</span></label><select id="seite-a" aria-label="Seite alter Plan" hidden></select><button type="button" id="ecken-a" hidden aria-label="Ecken im Foto ändern, alter Plan">Ecken</button><button type="button" id="foto-a" class="kamera" aria-label="Alter Plan fotografieren"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto</button></div>
+<button id="tausch" type="button">Tauschen</button>
+<div class="feld" id="feld-b"><input type="file" id="datei-b" accept="application/pdf,.pdf,image/*"><input type="file" id="kamera-b" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true"><label for="datei-b"><b>Neuer Plan</b><span id="name-b">PDF, Scan oder Foto wählen</span></label><select id="seite-b" aria-label="Seite neuer Plan" hidden></select><button type="button" id="ecken-b" hidden aria-label="Ecken im Foto ändern, neuer Plan">Ecken</button><button type="button" id="foto-b" class="kamera" aria-label="Neuer Plan fotografieren"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Foto</button></div>
+<button id="beispiel" type="button">Beispiel</button>
+</section>
+<div id="letzte" hidden><span id="letzte-text"></span><button type="button" id="letzte-ja" class="haupt">Wieder öffnen</button><button type="button" id="letzte-nein">Löschen</button></div>
+<div id="seiten" class="schub" hidden></div>
+<p id="meldung" role="status">Programm wird geladen …</p>
+<style>
+main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 380px;height:max(560px,calc(100vh - 210px))}
+#plan{display:flex;flex-direction:column;border-right:1px solid var(--l)}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;align-items:center}.gruppe{display:flex}.gruppe button{border-radius:0;margin-left:-1px;padding:0 13px}.gruppe button:first-child{border-radius:4px 0 0 4px}.gruppe button:last-child{border-radius:0 4px 4px 0}
+.leiste .rechts{margin-left:auto}#buehne{flex:1;position:relative;min-height:320px}#flaeche{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#flaeche:active{cursor:grabbing}
+.rechnet #flaeche{opacity:.5}#schieber{position:absolute;left:0;right:0;bottom:12px;width:100%;margin:0;height:44px;accent-color:var(--o)}
+#legende{display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 20px;font-size:14px;margin:0}#legende i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+aside{display:flex;flex-direction:column}aside h2{font-size:19px;margin:0}.kopfzeile{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--l)}.kopfzeile h2{flex:1}
+#liste{list-style:none;margin:0;padding:0;overflow:auto;flex:1}#liste li{padding:10px 16px 14px;border-bottom:1px solid var(--l)}#liste li.an{background:#fdeee7}#liste li.weg .kopf,#liste li.weg dl{opacity:.5}#liste .leer{padding:24px 16px}
+.kopf{display:flex;width:100%;gap:10px;align-items:center;border:0;padding:0;background:none;text-align:left}.kopf b{background:var(--t);color:#fff;min-width:28px;text-align:center;padding:2px 6px;border-radius:2px}.an .kopf b{background:var(--o)}
+.art{font-weight:600}.art.neu{color:var(--blau)}.art.entfallen{color:var(--rot)}.ort{color:var(--g);margin-left:auto;font-size:14px}
+dl{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 8px;margin:2px 0 10px;font-size:15px}dt{color:var(--g)}dd{margin:0;overflow-wrap:anywhere}dd .alt{color:var(--rot)}dd .neu{color:var(--blau)}dd.alt{color:var(--rot)}dd.neu{color:var(--blau)}
+.wahl{display:flex;gap:6px;margin-bottom:8px}.wahl button{flex:1;padding:0 4px;font-size:14px}
+input:not([type=file],[type=range],[type=checkbox]){width:100%;min-height:44px;border:1px solid #8b8783;border-radius:4px;padding:0 12px;background:#fff}
+.fuss{padding:12px 16px;border-top:1px solid var(--l);display:grid;gap:8px}#bericht{background:var(--o);border-color:var(--o);color:#fff;font-weight:600;min-height:48px}#bericht:hover:not(:disabled){background:#b83b0a}
+</style>
+<main><section id="plan" aria-label="Plan">
+<div class="leiste"><div class="gruppe" role="group" aria-label="Ansicht"><button type="button" data-ansicht="overlay" aria-pressed="true">Überlagert</button><button type="button" data-ansicht="a" aria-pressed="false">Alt</button><button type="button" data-ansicht="b" aria-pressed="false">Neu</button><button type="button" data-ansicht="schieber" aria-pressed="false">Schieber</button></div>
+<div class="gruppe rechts" role="group" aria-label="Zoom"><button type="button" id="minus" aria-label="Verkleinern">−</button><button type="button" id="ganz">Ganzer Plan</button><button type="button" id="plus" aria-label="Vergrößern">+</button></div></div>
+<div id="buehne"><canvas id="flaeche" role="img" aria-label="Verglichene Pläne mit nummerierten Änderungen"></canvas><input type="range" id="schieber" min="0" max="100" value="50" aria-label="Grenze zwischen alt und neu" hidden></div>
+<p id="legende"><span><i style="background:#aaa"></i>unverändert</span><span><i style="background:var(--rot)"></i>nur im alten Plan</span><span><i style="background:var(--blau)"></i>nur im neuen Plan</span></p>
+</section>
+<aside aria-label="Änderungen"><div class="kopfzeile"><h2 id="anzahl"></h2><button type="button" id="zurueck" aria-label="Vorige Änderung">←</button><button type="button" id="vor" aria-label="Nächste Änderung">→</button></div>
+<ol id="liste"></ol>
+<div class="fuss"><input id="projekt" placeholder="Projekt für den Bericht (freiwillig)" aria-label="Projekt für den Bericht"><button type="button" id="bericht" disabled>Bericht als PDF</button></div></aside></main>
+<style>
+#mehr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 36px;padding:26px 20px;background:var(--h);border-top:1px solid var(--l)}#mehr h2{font-size:18px;margin:0 0 8px}#mehr p{margin:0 0 10px;max-width:65ch;font-size:15px}#mehr label{display:block;margin-bottom:10px;font-size:15px}#mehr select{display:block;width:100%;margin-top:4px}
+#seiten{padding:0 20px 10px}#seiten[hidden]{display:none}#seiten button{padding:0 12px}#seiten .treffer{font-weight:600;border-color:var(--o)}#seiten [aria-pressed=true]{background:#0e0e0e;color:#fff}
+.haken{display:flex!important;gap:10px;align-items:center;min-height:44px}.haken input{width:22px;height:22px;accent-color:var(--o);flex:none}.schub{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}#plan{border-right:0;border-bottom:1px solid var(--l)}#buehne{height:58vh;flex:none}#liste{overflow:visible}#wahl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feld{grid-column:1/-1}#feld-a{order:1}#feld-b{order:2}#tausch{order:3}#beispiel{order:4}.leiste .rechts{margin-left:0}}
+@media(max-width:480px){header{padding:12px 16px;gap:10px}header img{height:28px}h1{font-size:23px}header p{font-size:14px}#wahl,.leiste{padding-inline:16px}.leiste .gruppe{width:100%}.leiste .gruppe button{flex:1;padding:0 4px;font-size:15px}}
+</style>
+<dialog id="ecken" aria-labelledby="ecken-titel"><div class="oben"><h2 id="ecken-titel">Foto</h2><button type="button" id="ecken-weg">Verwerfen</button></div><p id="ecken-text"></p><canvas id="ecken-bild" role="img" aria-label="Foto mit vier Eckpunkten zum Ziehen"></canvas>
+<div class="unten"><button type="button" id="ecken-drehen">Drehen</button><button type="button" id="ecken-ganz">Ganzes Bild</button><label>Blatt<select id="ecken-format"><option value="auto">Auto</option><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option></select></label><button type="button" id="ecken-ok" class="haupt" autofocus>Übernehmen</button></div></dialog>
+<dialog id="blatt" aria-labelledby="blatt-titel"><div class="oben"><h2 id="blatt-titel">Bericht</h2><button type="button" id="blatt-teilen" class="haupt">PDF speichern</button><button type="button" id="blatt-zu">Schließen</button></div><p id="blatt-text"></p><div id="blatt-seiten"></div></dialog>
+<section id="mehr">
+<div id="einrichten" hidden><h2>Als App aufs iPhone</h2><p>In Safari auf das Teilen-Symbol tippen (Quadrat mit Pfeil nach oben), dann „Zum Home-Bildschirm“ und „Hinzufügen“. Ab dann die App über ihr Symbol öffnen. Sie läuft im Vollbild und auch ohne Internet.</p></div>
+<div><h2>Genauigkeit</h2>
+<label>Schärfe<select id="schaerfe"><option value="6">Schnell (6 Megapixel)</option><option value="10" selected>Normal (10 Megapixel)</option><option value="16">Fein (16 Megapixel, für A1 und A0)</option></select></label>
+<label>Toleranz bei verrutschten Linien<select id="toleranz"><option value="0">Keine, zeigt auch sehr helle Linien</option><option value="1" selected>Normal (1 Bildpunkt)</option><option value="2">Hoch (2 Bildpunkte)</option></select></label>
+<label class="haken"><input type="checkbox" id="format">Neuen Plan auf das Format des alten skalieren</label></div>
+<div><h2>Lage</h2><p id="versatz"></p><label>Neuen Plan drehen<select id="drehung"><option value="auto" selected>Automatisch bei Hoch- und Querformat</option><option value="0">Nicht drehen</option><option value="90">90° nach rechts</option><option value="180">180°</option><option value="270">90° nach links</option></select></label><p>Liegen die Pläne nicht sauber übereinander, den neuen Plan in Schritten von 0,5 mm verschieben. Bewertungen und Notizen bleiben erhalten.</p>
+<div class="schub"><button type="button" data-schub="-1,0">Links</button><button type="button" data-schub="1,0">Rechts</button><button type="button" data-schub="0,-1">Hinauf</button><button type="button" data-schub="0,1">Hinunter</button><button type="button" id="automatik">Automatisch</button></div></div>
+<div><h2>Plan fotografieren</h2><p>Das Blatt flach auf einen dunkleren Tisch legen. Möglichst gerade von oben aufnehmen, alle vier Ecken sollen im Bild sein. Blitz aus, Schatten stören kaum.</p><p>Gut geht es bis A3, bei A2 sind kleine Zahlen schon knapp. Für A1 und A0 ist ein PDF oder Scan die bessere Wahl. Schiefe Scans werden ebenfalls geradegezogen.</p></div>
+<div><h2>Gut zu wissen</h2><p>Pläne und Fotos werden nur in diesem Browser verarbeitet und nicht hochgeladen. Die zuletzt gewählten Pläne bleiben bis zu 24 Stunden auf diesem Gerät, damit am Handy nichts verloren geht. „Beispiel“ oder „Löschen“ entfernt sie sofort.</p>
+<p>Das Werkzeug ist eine Hilfe und ersetzt nicht die fachliche Planprüfung. Sehr feine Änderungen können bei großen Blättern unentdeckt bleiben.</p>
+<p>Baut auf pdf.js (Mozilla, Apache 2.0) und jsPDF (MIT) auf. Pilotversion 0.5. © 2027 Mlivo AI, office@mlivo-ai.at</p>
+<p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="lizenzen.txt">Lizenzen</a></p></div>
+</section>
+<script type="module">globalThis.WEBAPP=true;if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch((e)=>console.warn('Offline nicht verfügbar',e)));
+const roh=(s)=>Uint8Array.from(atob(s),(c)=>c.charCodeAt(0));
+const fabrik=(D)=>class{async fetch({filename}){if(!D[filename])throw new Error('Nicht enthalten: '+filename);return roh(D[filename]);}};
+globalThis.ladeBibliotheken=async()=>{
+const [pdfjs,d]=await Promise.all([import('./vendor/pdf.js'),import('./vendor/daten.js'),new Promise((ok,nein)=>{const s=document.createElement('script');s.src='vendor/jspdf.js';s.onload=ok;s.onerror=()=>nein(new Error('jsPDF fehlt'));document.body.append(s);})]);
+pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.js',document.baseURI).href;
+return {pdfjs,Daten:fabrik(d.default),jsPDF:window.jspdf.jsPDF};};
+await import('./app.js');</script></body></html>
