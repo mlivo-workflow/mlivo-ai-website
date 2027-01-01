@@ -10,6 +10,36 @@ export const KATEGORIEN = {
 /* ---------- Text aufbereiten ---------- */
 export const putz = (s) => s.normalize('NFKC').replace(/\u00ad/g, '').replace(/[\u0000-\u001f\u00a0\s]+/g, ' ').trim();
 
+/** Mehrspaltigen Fließtext trennen, damit nicht quer über die Spalten gelesen wird. Tabellen bleiben beisammen. */
+function textspalten(tt, tief = 0) {
+  if (tt.length < 24 || tief > 4) return [tt];
+  const x0 = Math.min(...tt.map((t) => t.x)), x1 = Math.max(...tt.map((t) => t.x + t.b)), breit = x1 - x0, hh = tt.map((t) => t.h).sort((a, b) => a - b), h = hh[hh.length >> 1], N = Math.ceil(breit / 2) + 1, deckung = new Uint16Array(N);
+  if (breit < h * 24) return [tt];
+  for (const t of tt) for (let i = Math.max(0, Math.round((t.x - x0) / 2)), e = Math.min(N - 1, Math.round((t.x + t.b - x0) / 2)); i < e; i++) deckung[i]++;
+  const reihen = (q) => { const y = []; for (const t of [...q].sort((a, b) => a.y - b.y)) { const r = y.at(-1); if (r && t.y - r.y < h * 0.45) r.s += ' ' + t.s; else y.push({ y: t.y, s: t.s }); } return y; };
+  const erlaubt = reihen(tt).length * 0.12, luecken = [];
+  for (let i = Math.round(N * 0.12), von = -1; i <= N * 0.88; i++) { if (deckung[i] <= erlaubt) { if (von < 0) von = i; } else if (von >= 0) { luecken.push([von, i]); von = -1; } }
+  const fliess = (q) => {
+    const y = reihen(q), b = Math.max(...q.map((t) => t.x + t.b)) - Math.min(...q.map((t) => t.x)); if (y.length < 6 || b < breit * 0.15) return false;
+    const zeichen = y.reduce((n, z) => n + z.s.length, 0) / y.length, zahl = y.filter((z) => /^\W*\d[\d.,:\s]*(?:€|%|Uhr|EUR|CHF|Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|$)/i.test(z.s) || alleDaten(z.s.slice(0, 22)).length).length;
+    return zeichen >= 17 && zahl < y.length * 0.35;
+  };
+  for (const [a, e] of luecken.filter(([a, e]) => (e - a) * 2 >= Math.max(7, h * 0.8)).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))) {
+    const m = x0 + a + e, quer = tt.filter((t) => t.x < m - h * 0.5 && t.x + t.b > m + h * 0.5), rest = tt.filter((t) => !quer.includes(t)), li = rest.filter((t) => t.x + t.b / 2 < m), re = rest.filter((t) => t.x + t.b / 2 >= m);
+    if (!li.length || !re.length || !fliess(re)) continue;
+    // Schaubild neben Text: seine Beschriftungen liegen, anders als in Tabellen, selten auf einer Textzeile
+    if (!fliess(li)) { const l = reihen(li), w = reihen(re); if (w.length < 8 || w.reduce((n, z) => n + z.s.length, 0) / w.length < 28 || l.some((z) => alleDaten(z.s).length) || l.filter((z) => w.some((v) => Math.abs(v.y - z.y) < h * 0.2)).length > l.length * 0.6) continue; }
+    // Durchgehende Zeilen (Titel, Fußzeile) gliedern die Seite in Bänder
+    const ys = reihen(quer).map((z) => z.y), aus = []; let oben = -Infinity;
+    for (const y of [...ys, Infinity]) {
+      const band = (q) => q.filter((t) => t.y > oben + h * 0.45 && t.y < y - h * 0.45), zeile = tt.filter((t) => Math.abs(t.y - y) <= h * 0.45);
+      for (const q of [band(li), band(re)]) if (q.length) aus.push(...textspalten(q, tief + 1)); if (zeile.length) aus.push(zeile); oben = y;
+    }
+    return aus;
+  }
+  return [tt];
+}
+
 /** Textstücke eines PDFs (pdf.js) zu Zeilen ordnen. x, y, b, h in PDF-Einheiten, y von oben. */
 export function zeilenAus(items, hoehe) {
   const st = [];
@@ -18,10 +48,10 @@ export function zeilenAus(items, hoehe) {
     const [a, b, , , x, y] = it.transform, h = Math.hypot(a, b) || it.height || 10;
     st.push({ s: it.str, x, y: hoehe - y, h, b: it.width, f: it.fontName, quer: Math.abs(b) > Math.abs(a) * 0.1 });
   }
-  const gerade = st.filter((t) => !t.quer).sort((p, q) => p.y - q.y || p.x - q.x), reihen = [];
-  for (const t of gerade) {
+  const reihen = [];
+  for (const gruppe of textspalten(st.filter((t) => !t.quer))) for (const [i, t] of gruppe.sort((p, q) => p.y - q.y || p.x - q.x).entries()) {
     const r = reihen.at(-1);
-    if (r && Math.abs(r.y - t.y) < Math.min(r.h, t.h) * 0.45) { r.t.push(t); r.h = Math.max(r.h, t.h); } else reihen.push({ y: t.y, h: t.h, t: [t] });
+    if (i && r && Math.abs(r.y - t.y) < Math.min(r.h, t.h) * 0.45) { r.t.push(t); r.h = Math.max(r.h, t.h); } else reihen.push({ y: t.y, h: t.h, t: [t] });
   }
   for (const t of st.filter((q) => q.quer)) reihen.push({ y: t.y, h: t.h, t: [t] });
   return reihen.map((r) => {
@@ -36,7 +66,7 @@ export function zeilenAus(items, hoehe) {
 }
 
 const UE_NR = /^((?:[A-Z]\.?\s?)?\d{1,2}(?:\.\d{1,2}){0,3}\.?|[A-Z]\.(?:\d{1,2}\.?){0,3}|§\s*\d+|[IVX]{1,4}\.)\s+(?=\S*[A-Za-zÄÖÜäöü]{3})/;
-const PUNKT = /^(?:[•▪■‣·●○∙\uf0b7–*-]|\d{1,2}[.)]|[a-z]\))\s*/;
+const PUNKT = /^(?:[•▪■‣·●○∙\uf0b7–−‒*-]|\d{1,2}[.)]|[a-z]\))\s*/;
 const ART = [
   ['frist', /^(?:termin|fristen|zeitplan|terminplan|ablauf und termine|zeitlicher ablauf|verfahrensablauf|wettbewerbstermine)/i],
   ['kriterium', /(?:beurteilungs|bewertungs|zuschlags|auswahl)kriteri|^beurteilung$|^kriterien/i],
@@ -66,11 +96,12 @@ export function gliedere(seiten) {
     let kap = null;
     for (const s of ss) {
       const verz = s.zeilen.filter((z) => /(?:\s|\.{2,})\d{1,3}$/.test(z.t) && !/\d{4}$|€|%/.test(z.t) && !alleDaten(z.t).length).length;
-      s.verzeichnis = verz >= 6 && verz / s.zeilen.length > 0.45;
+      const nummern = s.nr < 8 ? s.zeilen.filter((z) => /^(?:[A-Z]\.?\s?)?\d{1,2}(?:\.\d{1,2})*\.?\s+\p{Lu}/u.test(z.t) && z.t.length < 70 && !alleDaten(z.t).length).length : 0;
+      s.verzeichnis = (verz >= 6 && verz / s.zeilen.length > 0.45) || (nummern >= 8 && nummern / s.zeilen.length > 0.5);
       s.zeilen.forEach((z, i) => {
         z.rand = /^(?:Seite|S\.)\s*\d{1,3}(?:\s*(?:von|\/)\s*\d{1,3})?$/i.test(z.t) || ss.length > 3 && (i < 4 || i > s.zeilen.length - 5) && zahl.get(gleich(z)) > Math.max(2, ss.length * 0.25);
         z.ue = null;
-        if (z.rand || s.verzeichnis || z.t.length > 90 || /^[•▪■‣·●○∙\uf0b7–*-]/.test(z.t) || !/[A-Za-zÄÖÜäöü]{3}/.test(z.t)) return;
+        if (z.rand || s.verzeichnis || z.t.length > 90 || /^Punkt \d/.test(z.t) || /^[•▪■‣·●○∙\uf0b7–−‒*-]/.test(z.t) || !/[A-Za-zÄÖÜäöü]{3}/.test(z.t)) return;
         const nr = z.t.match(UE_NR), rest = (nr ? z.t.slice(nr[0].length) : z.t).replace(/:$/, '');
         const anders = !s.ocr && (z.g > g0 * 1.08 || (z.f !== f0 && z.g >= g0 * 0.95));
         const v = s.zeilen[i - 1], mitten = v && !v.rand && !v.ue && !luecke(s, i - 1) && v.f === z.f && Math.abs(v.g - z.g) < 0.3 && v.t.length > 40 && !/[.:!?]$/.test(v.t);
@@ -120,7 +151,7 @@ export function finde(t) {
   }
   return aus;
 }
-export function findeUhr(t) { const m = t.match(UHR); return m ? `${m[1].padStart(2, '0')}:${m[2] ?? '00'}` : ''; }
+export function findeUhr(t) { const m = t.match(/(?<![\d.,:])([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*Uhr)?\s*(?:[–-]|bis)\s*\d{1,2}[:.]\d{2}\s*(?:Uhr|h)(?![a-zäöü])/) ?? t.match(UHR); return m ? `${m[1].padStart(2, '0')}:${m[2] ?? '00'}` : ''; }
 
 const TAGE = ['sonntag', 'montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag'];
 /** „Dienstag, 26. Mai 2026“: stimmt der Wochentag? Liefert den richtigen, wenn nicht. */
@@ -140,14 +171,14 @@ const LABEL = [
   ['Abgabe Modell', /modell\S*/i],
   ['Bewerbung', /bewerbung\S*|teilnahmeantr\S*|teilnahmeanträge|anmeldung|präquali\S*|registrierung/i],
   ['Abgabe', /(?:schluss)?abgabe\S*|einreich\S*|eingereicht|einzureichen|abzugeben|einlieferung|einlangen|zuzustellen|abgabefrist|angebotsfrist/i],
-  ['Preisgericht', /preisgericht\S*|jurysitzung\S*|jurierung|beurteilungstag\S*|beurteilungssitzung|jury/i],
+  ['Preisgericht', /preisgericht\S*|jury\S*sitzung\S*|jurierung|beurteilungstag\S*|beurteilungssitzung|jury/i],
   ['Ausstellung oder Präsentation', /ausstellung\S*|präsentation|preisverleihung/i],
   ['Ausgabe der Unterlagen', /ausgabe|bereitstellung|download|ausschreibung|bekanntmachung|veröffentlichung|bereitgestellt|zur verfügung/i],
   ['Auswahl der Teilnehmer', /auswahl/i], ['Auftrag', /zuschlag\S*|auftragserteilung|beauftragung|vertragsabschluss/i],
   ['Bau und Planung', /baubeginn|fertigstellung|inbetriebnahme|planungsbeginn|eröffnung|bezug\b/i], ['Bindefrist', /bindefrist|zuschlagsfrist/i],
 ];
 const ABGABEWORT = /abgabe|einreich|abzugeb|einzureich|einliefer|abgegeben/i;
-const ALT = /(?:stand|fassung|vom|erstellt am|seit(?: dem)?|gültig ab|in kraft|genehmigt|verabschiedet|beschluss\S*(?: vom)?|amtsblatt|bgbl\S*|lgbl\S*|richtlinie\S*|protokoll\S*,?|gesetz\S*|verordnung\S*|urkunde\S*|satzung\S*)[\s,:(]*(?:am |den |dem |vom )?$/i;
+const ALT = /(?:stand|fassung|vom|erstellt am|seit(?: dem)?|gültig ab|in kraft|genehmigt|verabschiedet|beschluss\S*(?: vom)?|amtsblatt|\bL \d+\/\d+,?|bgbl\S*|lgbl\S*|richtlinie\S*|protokoll\S*,?|gesetz\S*|verordnung\S*|urkunde\S*|satzung\S*)[\s,:(]*(?:am |den |dem |vom )?$/i;
 
 /** Tabellenzeile: die genauere Bezeichnung gewinnt („Abgabe Fragen“ sind Rückfragen) */
 function nenneZeile(t) {
@@ -259,17 +290,17 @@ export function suche(seiten) {
         const e = a + wort.length, alle = finde(q.t), vor = alle.filter((x) => x.e <= a).at(-1), nach = alle.find((x) => x.a >= e);
         const tabelle = z.sp > 0 || (z.t.length < 90 && !/[.]$/.test(z.t) && q.von === q.bis);
         const alt = (!tabelle && /\b(?:wurden?|erfolgte|erwarb|fand|rief|waren?)\b/.test(q.t)) || /^\p{Lu}[\p{L}. ]{2,30},\s*(?:den |am )?$/u.test(q.t.slice(0, a)) && !/tag,\s*$/.test(q.t.slice(0, a)) || (s.nr < 3 && putz(z.t.replace(wort, '')).length < 4) || !tabelle && ALT.test(q.t.slice(0, a).replace(/(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag),?\s*(?:den|dem)?\s*$/i, '')) || /erstellt am|Stand:?\s/i.test(q.t.slice(Math.max(0, a - 25), a));
-        let n = (tabelle && nenneZeile(q.t)) || nenne(q.t, a, e, vor ? vor.e : 0, nach ? nach.a : undefined) || nenne(q.t, a, e);
+        let n = (tabelle && ((finde(z.t).length === 1 && nenneZeile(z.t)) || nenneZeile(q.t))) || nenne(q.t, a, e, vor ? vor.e : 0, nach ? nach.a : undefined) || nenne(q.t, a, e);
         if (n === 'Rückfragen' && ABGABEWORT.test(q.t) === false && /protokoll|ausschnitt/i.test(q.t)) n = '';
         if (n === 'Abgabe' && !tabelle && /(?<!keine )\b(?:rück)?fragen\b/i.test(q.t) && !/arbeit|projekte?\b|plän|unterlagen|modell/i.test(q.t)) n = 'Rückfragen';
         if (!n && /\b(?:leistungen|arbeiten|unterlagen|angebote?)\b/i.test(q.t) && /\bbis\b/.test(q.t.slice(0, a))) n = 'Abgabe';
         if (n === 'Abgabe' && /\b(?:Depot|Depositum|Einzahlung|einzuzahlen|zahlbar|überweisen)/i.test(q.t)) n = 'Zahlung';
         const davor = s.zeilen[i - 1];
         if (!n && davor && !davor.rand && z.t.length < 50 && !finde(davor.t).length) n = nenne(davor.t, davor.t.length, davor.t.length) || (kap ? nenne(kap.titel, 99, 99) : '');
-        const zeile = putz(q.t.slice(0, a) + ' ' + q.t.slice(e)).replace(new RegExp(UHR, 'g'), '').replace(/\b\d{1,2}[:.]\d{2}\b(?!\.)/g, '').replace(/\s+Uhr$/i, '').replace(/\bKW\s*\d+\b/g, '').replace(/\b(?:Mon|Diens|Donners|Frei|Sams|Sonn)tag\b|\bMittwoch\b/g, '').replace(/[\s,:;–-]*(?:\b(?:bis|am|um|ab|zum)\b)?[\s,:;–-]*(?:\b\w)?$/i, '').replace(/^[\s,:;–-]+/, '').replace(/\s+,/g, ',');
+        const zeile = putz(q.t.slice(0, a) + ' ' + q.t.slice(e)).replace(new RegExp(UHR, 'g'), '').replace(/\b\d{1,2}[:.]\d{2}\b(?!\.)/g, '').replace(/\s+Uhr$/i, '').replace(/\bKW\s*\d+\b/g, '').replace(/\b(?:Mon|Diens|Donners|Frei|Sams|Sonn)tag\b|\bMittwoch\b/g, '').replace(/[\s,:;–-]*(?:\b(?:bis|am|um|ab|zum)\b)?[\s,:;–-]*(?:\b\w)?$/i, '').replace(/^[\s,:;–-]+/, '').replace(/\s*\/(?=\s*(?:,|$|\s{2}))/g, '').replace(/\s+,/g, ',');
         const titel = tabelle && zeile.length > 3 && zeile.length < 90 ? zeile : n || (kap?.titel ?? 'Termin');
         const umAb = q.t.slice(e, e + 40), umVor = q.t.slice(Math.max(0, a - 25), a);
-        const uhr = findeUhr(umAb) || findeUhr(umVor) || (alle.length < 2 ? findeUhr(q.t) : '') || (tabelle && /\bUhr\b/.test(q.t) ? findeUhr((q.t.match(/\b\d{1,2}[:.]\d{2}\b(?!\.)/)?.[0] ?? '') + ' Uhr') : '') || (tabelle && naechste && /^\s*\S{1,6}\s*Uhr$/.test(naechste.t) ? findeUhr(naechste.t) : '');
+        const uhr = (umAb.match(/^\s*[\/,|]?\s*([01]?\d|2[0-3])[:.]([0-5]\d)(?![\d.]|:\d)/)?.slice(1).join(':').padStart(5, '0') ?? '') || findeUhr(umAb) || findeUhr(umVor) || (alle.length < 2 ? findeUhr(q.t) : '') || (tabelle && /\bUhr\b/.test(q.t) ? findeUhr((q.t.match(/\b\d{1,2}[:.]\d{2}\b(?!\.)/)?.[0] ?? '') + ' Uhr') : '') || (tabelle && naechste && /^\s*\S{1,6}\s*Uhr$/.test(naechste.t) ? findeUhr(naechste.t) : '');
         const f = fund(s, 'frist', titel, q, { datum: d.iso, uhr, name: n, hinweis: falscherTag(q.t, { ...d, a }), tab: tabelle });
         benutzt.add(i); if (alt || !(n || kap?.art === 'frist' || /\b(?:bis|spätestens|am|ab)\b/i.test(umVor))) weitere.push(f); else funde.push(f);
       }
